@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — RowVid AI</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="/dashboard.html" class="brand"><span class="frames"><span></span><span></span><span></span></span> RowVid AI</a>
+    <div class="nav-links">
+      <span id="userLabel" style="color:var(--text-muted); font-size:13px;"></span>
+      <a href="#" id="logoutBtn">Log out</a>
+    </div>
+  </nav>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <a href="#create" class="active" id="navCreate">＋ Create video</a>
+      <a href="#library" id="navLibrary">▤ My videos</a>
+      <a href="/admin.html" id="navAdmin" style="display:none;">⚙ Admin panel</a>
+    </aside>
+
+    <main class="main">
+      <section id="createSection">
+        <h2>Create a new video</h2>
+        <p class="sub">Each row below is one scene: some text, an optional image, and how long it stays on screen.</p>
+
+        <div id="alertBox"></div>
+
+        <div class="mode-toggle">
+          <button type="button" class="mode-btn selected" data-mode="normal" id="modeNormal">
+            <strong>Normal video</strong>
+            <span>Clean static slideshow with text overlays</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="animated" id="modeAnimated">
+            <strong>Animated video</strong>
+            <span>Slow zoom/pan motion + animated accents</span>
+          </button>
+        </div>
+
+        <form id="videoForm">
+          <div id="scenesContainer"></div>
+          <button type="button" class="btn btn-ghost" id="addSceneBtn" style="margin-bottom:20px;">+ Add row</button>
+          <div>
+            <button type="submit" class="btn btn-primary" id="generateBtn">Generate video</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="librarySection" style="display:none;">
+        <h2>My videos</h2>
+        <p class="sub">Renders happen on the server. This list refreshes automatically while a job is processing.</p>
+        <div class="job-list" id="jobList"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="sceneTemplate">
+    <div class="scene-card" data-scene>
+      <div class="scene-card-head">
+        <span class="scene-label"></span>
+        <button type="button" class="remove-scene">Remove</button>
+      </div>
+      <textarea class="scene-text" placeholder="What should this scene say?" maxlength="300"></textarea>
+      <div class="scene-row">
+        <input type="file" class="scene-image" accept="image/png,image/jpeg,image/webp">
+        <div class="dur">
+          <label>Seconds:</label>
+          <input type="number" class="scene-duration" value="4" min="2" max="10">
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

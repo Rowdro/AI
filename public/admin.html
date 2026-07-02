@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin panel — RowVid AI</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="/dashboard.html" class="brand"><span class="frames"><span></span><span></span><span></span></span> RowVid AI</a>
+    <div class="nav-links">
+      <a href="/dashboard.html">← Back to dashboard</a>
+      <a href="#" id="logoutBtn">Log out</a>
+    </div>
+  </nav>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <a href="#overview" class="active" id="navOverview">◈ Overview</a>
+      <a href="#users" id="navUsers">◈ Users &amp; admins</a>
+      <a href="#videos" id="navVideos">◈ All videos</a>
+    </aside>
+
+    <main class="main">
+      <div id="accessDenied" style="display:none;">
+        <h2>Admin access required</h2>
+        <p class="sub">Your account doesn't have admin access. Ask the site owner to grant it from this panel.</p>
+      </div>
+
+      <div id="adminContent" style="display:none;">
+        <section id="overviewSection">
+          <h2>Overview</h2>
+          <p class="sub">Live counts across the whole platform.</p>
+          <div class="stat-grid" id="statGrid"></div>
+        </section>
+
+        <section id="usersSection" style="display:none;">
+          <h2>Users &amp; admins</h2>
+          <p class="sub" id="ownerNote">Only the owner account can promote, demote, or remove users.</p>
+          <div id="alertBox"></div>
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Sign-in</th><th>Role</th><th>Joined</th><th></th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </section>
+
+        <section id="videosSection" style="display:none;">
+          <h2>All videos</h2>
+          <p class="sub">Every render job across every account.</p>
+          <table class="data-table">
+            <thead><tr><th>Job</th><th>User</th><th>Type</th><th>Status</th><th>Created</th></tr></thead>
+            <tbody id="videosTableBody"></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
